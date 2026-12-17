@@ -19,3 +19,12 @@ To publish a change: edit the files and push to `main` — Cloudflare Pages buil
 and deploys automatically. Preview deployments are created for pull requests.
 
 No build step: `main` is served as-is (output directory: repo root).
+
+## Intake wiring (added 2026-12-17)
+
+The `#apply` form posts same-origin to `functions/api/requests.js`, which forwards the
+free text to the Atikova intake agent (`https://autonomous.atikova.com/api/requests`).
+The agent only ever stores a `pending_review` record; a human approves before anything
+reaches a counterparty. `_headers` allows `form-action 'self'` and `connect-src 'self'`
+for exactly this path. The unrelated "Dating project" block was removed from the page.
+Tests: `node --test test/requests.test.mjs` (8 tests).
